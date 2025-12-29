@@ -1,0 +1,29 @@
+@model Entities.TableModels.Order
+
+<h2>Create Order</h2>
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label>Customer Name</label>
+        <input asp-for="CustomerName" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Order Type</label>
+        <select asp-for="OrderType" class="form-control">
+            <option value="Dine-in">Dine-in</option>
+            <option value="Take-away">Take-away</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Status</label>
+        <select asp-for="Status" class="form-control">
+            <option value="Pending">Pending</option>
+            <option value="Preparing">Preparing</option>
+            <option value="Served">Served</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Total Amount</label>
+        <input asp-for="TotalAmount" class="form-control" type="number" step="0.01" />
+    </div>
+    <button type="submit" class="btn btn-primary">Add Order</button>
+</form>
